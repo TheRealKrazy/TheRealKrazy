@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Da Krazy Airlines</title>
+    <style>
+        /* This ensures the background image is on EVERY page */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            color: white;
+            overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('unnamed.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            border: 3px solid #007bff;
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.5);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: none;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        button:hover { background: #0056b3; transform: scale(1.02); }
+        .hidden { display: none; }
+
+        /* Driver UI Elements */
+        .driver-row {
+            background: white;
+            color: black;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        #float-msg {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f1c40f;
+            color: black;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            border: 4px solid black;
+            cursor: pointer;
+            z-index: 9999;
+            animation: floatEffect 1.5s infinite ease-in-out;
+        }
+
+        @keyframes floatEffect {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -20px); }
+        }
+
+        .menu-box { background: #333; padding: 10px; border-radius: 5px; margin-top: 5px; text-align: left; }
+    </style>
+</head>
+<body>
+
+<audio id="ding" src="https://www.myinstants.com/media/sounds/ding-sound-effect_2.mp3"></audio>
+
+<div id="signup-page" class="screen">
+    <div class="card">
+        <h1 style="color: #007bff; margin-top: 0;">SIGN UP</h1>
+        <input type="text" id="s-user" placeholder="New Username">
+        <input type="password" id="s-pass" placeholder="New Password">
+        <input type="text" id="s-roblox" placeholder="Roblox Username">
+        <button onclick="doSignUp()">Sign Up</button>
+        
+        <button style="background: #444;" onclick="nav('apply-intro')">Apply for Job</button>
+        
+        <p>Already a member? <a href="#" onclick="nav('login-page')" style="color: cyan;">Login</a></p>
+    </div>
+</div>
+
+<div id="login-page" class="screen hidden">
+    <div class="card">
+        <h1>LOGIN</h1>
+        <input type="text" id="l-user" placeholder="Username">
+        <input type="password" id="l-pass" placeholder="Password">
+        <button onclick="doLogin()">Login</button>
+    </div>
+</div>
+
+<div id="home-page" class="screen hidden">
+    <h1 style="font-size: 50px;">Wanna Start Traveling?</h1>
+    <h2>Introducing Da Krazy Airlines</h2>
+    <button style="width: 300px; font-size: 24px; background: #00d4ff;" onclick="nav('drivers-page')">START</button>
+</div>
+
+<div id="apply-intro" class="screen hidden">
+    <h1 style="font-size: 40px;">WANNA APPLY?</h1>
+    <h2>PRESS START</h2>
+    <button style="width: 250px; font-size: 22px;" onclick="nav('login-page')">START</button>
+    <button onclick="nav('signup-page')" style="background:none;">Back</button>
+</div>
+
+<div id="drivers-page" class="screen hidden">
+    <div class="card">
+        <h2>Drivers</h2>
+        <div class="driver-row">
+            <span onclick="alert('Message Sent to robloxbtrropro!')" style="cursor:pointer; font-weight:bold;">robloxbtrropro</span>
+            <span onclick="document.getElementById('m-drop').classList.toggle('hidden')" style="cursor:pointer; font-size:25px;">⋮</span>
+        </div>
+        <div id="m-drop" class="menu-box hidden">
+            <div onclick="askTime()" style="cursor:pointer; padding:5px;">Time</div>
+            <div onclick="askPrice()" style="cursor:pointer; padding:5px;">Set Price</div>
+        </div>
+        <button onclick="nav('home-page')" style="background: #666;">Return</button>
+    </div>
+</div>
+
+<div id="contact-page" class="screen hidden">
+    <div class="card" style="width: 450px;">
+        <h2>Contact Page</h2>
+        <h3 style="color: gold;">Welcome, <span id="dash-user-name"></span></h3>
+        <div style="background: #111; padding: 15px; text-align: left; border-radius: 10px; border-left: 5px solid #007bff;">
+            <p><strong>Message from Client:</strong> "I want to travel now!"</p>
+        </div>
+        <button onclick="askTime()">Set Time</button>
+        <button onclick="nav('login-page')" style="background:red;">Log Out</button>
+    </div>
+</div>
+
+<div id="float-msg" class="hidden" onclick="finishPay()">
+    <div id="float-content"></div>
+</div>
+
+<script>
+    // Set up the premade account
+    if (!localStorage.getItem('TheRealKrazy')) {
+        localStorage.setItem('TheRealKrazy', JSON.stringify({pass: 'IKAbros@2016', isDriver: true}));
+    }
+
+    function ring() {
+        let sound = document.getElementById('ding');
+        sound.volume = 1.0;
+        sound.play();
+    }
+
+    function nav(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        document.getElementById(id).classList.remove('hidden');
+    }
+
+    function doSignUp() {
+        let u = document.getElementById('s-user').value;
+        let p = document.getElementById('s-pass').value;
+        if (!u || !p) return alert("Fill everything!");
+        if (localStorage.getItem(u)) return alert("User taken!");
+        
+        localStorage.setItem(u, JSON.stringify({pass: p, isDriver: false}));
+        ring();
+        // AUTO-LOGIN
+        document.getElementById('dash-user-name').innerText = u;
+        nav('home-page'); 
+    }
+
+    function doLogin() {
+        let u = document.getElementById('l-user').value;
+        let p = document.getElementById('l-pass').value;
+        let data = JSON.parse(localStorage.getItem(u));
+
+        if (data && data.pass === p) {
+            ring();
+            document.getElementById('dash-user-name').innerText = u;
+            // If logging in as Admin or via Apply flow, show Dashboard
+            if (u === "TheRealKrazy" || u !== "") {
+                nav('contact-page');
+            }
+        } else {
+            alert("Wrong details!");
+        }
+    }
+
+    function askTime() {
+        let h = prompt("Hours:");
+        let m = prompt("Minutes:");
+        ring();
+        alert("Time Set: " + h + "h " + m + "m");
+    }
+
+    function askPrice() {
+        let p = prompt("Price:");
+        let m = prompt("Floating Message:");
+        ring();
+        window.tempPrice = p;
+        document.getElementById('float-content').innerHTML = m + "<br><small>Click to pay driver $" + p + "</small>";
+        document.getElementById('float-msg').classList.remove('hidden');
+    }
+
+    function finishPay() {
+        alert("GIVE TO: robloxbtrropro\nAMOUNT: $" + window.tempPrice);
+        document.getElementById('float-msg').classList.add('hidden');
+    }
+</script>
+
+</body>
+</html>
